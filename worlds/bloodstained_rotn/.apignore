@@ -1,0 +1,8 @@
+# Development-only source data and tools
+/data/
+/generated/
+/generators/
+/test/
+/alias_extractor.py
+/alias_generator.py
+/tracker_export.py

@@ -7,7 +7,8 @@ class TestSimpleRules(BloodstainedTestBase):
 
     def test_san003_requires_dimension_shift(self) -> None:
         """Test that Treasurebox_SAN003_1 requires Dimension Shift or Reflector Ray"""
-        location = self.multiworld.get_location("Treasurebox_SAN003_1", self.player)
+        location_name = self.world.active_chest_locations_for("Treasurebox_SAN003_1")[0]
+        location = self.multiworld.get_location(location_name, self.player)
         
         # With empty state, should NOT be reachable
         state = CollectionState(self.multiworld)
@@ -21,7 +22,8 @@ class TestSimpleRules(BloodstainedTestBase):
 
     def test_gdn006_1_requires_dimension_shift_or_craftwork(self) -> None:
         """Test that Treasurebox_GDN006_1 requires Dimension Shift or Craftwork"""
-        location = self.multiworld.get_location("Treasurebox_GDN006_1", self.player)
+        location_name = self.world.active_chest_locations_for("Treasurebox_GDN006_1")[0]
+        location = self.multiworld.get_location(location_name, self.player)
         
         # With empty state, should NOT be reachable
         state = CollectionState(self.multiworld)

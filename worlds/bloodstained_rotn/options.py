@@ -10,9 +10,55 @@ class StartChestHasWeapon(Toggle):
     display_name = "Starting Chest has Weapon"
 
 
+class ShuffleShards(DefaultOnToggle):
+    """
+    Adds Shards to be shuffled.
+
+    When disabled, Shards use their vanilla drop behavior.
+    """
+
+    display_name = "Shuffle Shards"
+
+
+class IgaBackPack(Toggle):
+    """Adds IGA's Back Pack items. When shards are shuffled, IGA's shard drop is also a location.
+
+    The client requires this DLC to be installed when the IGA shard location is present.
+    """
+
+    display_name = "IGA's Back Pack"
+
+
+class SuccubusCosmeticPack(Toggle):
+    """Adds the Succubus Cosmetic Pack equipment and, when shards are shuffled, Dream Steal.
+
+    Items from an unowned pack are skipped by the client.
+    """
+
+    display_name = "Succubus Cosmetic Pack"
+
+
+class MagicalGirlCosmeticPack(Toggle):
+    """Adds the Magical Girl Cosmetic Pack equipment and, when shards are shuffled, its two shards.
+
+    Items from an unowned pack are skipped by the client.
+    """
+
+    display_name = "Magical Girl Cosmetic Pack"
+
+
+class JapanesqueCosmeticPack(Toggle):
+    """Adds the Japanesque Cosmetic Pack equipment and, when shards are shuffled, Sakura Storm.
+
+    Items from an unowned pack are skipped by the client.
+    """
+
+    display_name = "Japanesque Cosmetic Pack"
+
+
 class Difficulty(Choice):
     """
-    The selected/chosen difficulty of the game. This MUST MATCH the True Randomizer.
+    The selected difficulty must match the new Bloodstained story save. All difficulties use the same static pak.
     """
     display_name = "Difficulty Choice"
     option_normal = 0
@@ -28,8 +74,6 @@ class Difficulty(Choice):
             "nightmare": ["Enemies", "Hard"],
         }
         return mapping[self.current_key]
-
-    
 
 
 class VerticalProgressiveMovement(Choice):
@@ -110,6 +154,11 @@ class DropShardInitialGrade(Range):
 @dataclass
 class RitualOptions(PerGameCommonOptions):
     chest_starts_with_weapon: StartChestHasWeapon
+    shuffle_shards: ShuffleShards
+    iga_back_pack: IgaBackPack
+    succubus_cosmetic_pack: SuccubusCosmeticPack
+    magical_girl_cosmetic_pack: MagicalGirlCosmeticPack
+    japanesque_cosmetic_pack: JapanesqueCosmeticPack
     death_link: DeathLink
     start_inventory: StartInventory
     drop_experience_multiplier: DropExperienceMultiplier
@@ -119,3 +168,11 @@ class RitualOptions(PerGameCommonOptions):
     drop_shard_initial_grade: DropShardInitialGrade
     difficulty: Difficulty
     # vertical_progressive_movement: VerticalProgressiveMovement
+
+
+ritual_option_groups = [
+    OptionGroup(
+        "DLC Options",
+        [IgaBackPack, SuccubusCosmeticPack, MagicalGirlCosmeticPack, JapanesqueCosmeticPack],
+    ),
+]

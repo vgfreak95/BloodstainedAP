@@ -552,6 +552,9 @@ def get_enemy_regions_flat(difficulty_keys: list[str]) -> list[str]:
     return list(set(regions))
 
 def create_and_connect_regions(world: RitualWorld) -> None:
+    if hasattr(world, "logic_model"):
+        _create_and_connect_logic_regions(world)
+        return
     create_all_regions(world)
     connect_regions(world)
     create_connector_regions(world)
@@ -607,3 +610,20 @@ def create_connector_regions(world: RitualWorld):
     garden = world.get_region("m04GDN_001")
     big = world.get_region("m10BIG_000")
     garden.connect(big, "m04GDN_001 to m10BIG_000")
+
+
+def _create_and_connect_logic_regions(world: RitualWorld) -> None:
+    model = world.logic_model
+    region_names = {model.start_region}
+    for edge in model.edges:
+        region_names.add(edge.source)
+        region_names.add(edge.target)
+    for event in model.events:
+        region_names.add(event.source)
+
+    world.multiworld.regions += [world.create_region(name) for name in sorted(region_names)]
+    world.logic_entrance_rules = {}
+    for index, edge in enumerate(model.edges):
+        entrance_name = f"logic:{index}:{edge.source} to {edge.target}"
+        world.get_region(edge.source).connect(world.get_region(edge.target), entrance_name)
+        world.logic_entrance_rules[entrance_name] = edge.rule

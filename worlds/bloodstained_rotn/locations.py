@@ -7,7 +7,15 @@ from enum import Enum
 
 from BaseClasses import Location
 
-from . import items, regions
+from . import items, logic, regions
+from .content_expansion import (
+    CHEST_LOCATIONS,
+    ENEMY_LOCATION_NAMES,
+    EQUIPMENT_ITEMS,
+    SPECIAL_ENEMY_LOCATIONS,
+    WALL_LOCATIONS,
+)
+from .content_policy import PAID_DLC_NATIVE_ITEM_IDS, enabled_dlc_native_item_ids
 
 if TYPE_CHECKING:
     from .world import RitualWorld
@@ -26,6 +34,11 @@ class RitualLocationData:
     region: str
     type: LocationType
     item_count: int = 1
+    internal_name: str = ""
+
+    @property
+    def native_name(self) -> str:
+        return self.internal_name or self.name
 
 """
 Areas Decoded
@@ -107,8 +120,8 @@ BLUE_AND_GREEN_CHESTS = {
     "Treasurebox_VIL008_1": RitualLocationData(id=0xb103e, name="Treasurebox_VIL008_1", type=LocationType.CHEST, region="m02VIL_008"),
     "Treasurebox_VIL008_2": RitualLocationData(id=0xb103f, name="Treasurebox_VIL008_2", type=LocationType.CHEST, region="m02VIL_008"),
     "Treasurebox_VIL010_1": RitualLocationData(id=0xb1040, name="Treasurebox_VIL010_1", type=LocationType.CHEST, region="m02VIL_010"),
-    "Treasurebox_ENT002_1": RitualLocationData(id=0xb1041, name="Treasurebox_ENT002_1", type=LocationType.CHEST, region="m03ENT_002"),
-    "Treasurebox_ENT002_3": RitualLocationData(id=0xb1042, name="Treasurebox_ENT002_3", type=LocationType.CHEST, region="m03ENT_002"),
+    "Treasurebox_ENT002_1": RitualLocationData(id=0xb1042, name="Treasurebox_ENT002_1", type=LocationType.CHEST, region="m03ENT_002"),
+    "Treasurebox_ENT002_3": RitualLocationData(id=0xb1292, name="Treasurebox_ENT002_3", type=LocationType.CHEST, region="m03ENT_002"),
     "Treasurebox_ENT005_1": RitualLocationData(id=0xb1046, name="Treasurebox_ENT005_1", type=LocationType.CHEST, region="m03ENT_005"),
     "Treasurebox_ENT005_2": RitualLocationData(id=0xb1047, name="Treasurebox_ENT005_2", type=LocationType.CHEST, region="m03ENT_005"),
     "Treasurebox_ENT007_1": RitualLocationData(id=0xb1048, name="Treasurebox_ENT007_1", type=LocationType.CHEST, region="m03ENT_007"),
@@ -703,7 +716,7 @@ RED_CHESTS = {
     "Treasurebox_SIP021_2": RitualLocationData(id=0xb128f, name="Treasurebox_SIP021_2", type=LocationType.CHEST, region="m01SIP_021"),
     "Treasurebox_SIP025_1": RitualLocationData(id=0xb1290, name="Treasurebox_SIP025_1", type=LocationType.CHEST, region="m01SIP_025"),
     "Treasurebox_VIL001_1": RitualLocationData(id=0xb1291, name="Treasurebox_VIL001_1", type=LocationType.CHEST, region="m02VIL_001"),
-    "Treasurebox_ENT002_2": RitualLocationData(id=0xb1292, name="Treasurebox_ENT002_2", type=LocationType.CHEST, region="m03ENT_002"),
+    "Treasurebox_ENT002_2": RitualLocationData(id=0xb1041, name="Treasurebox_ENT002_2", type=LocationType.CHEST, region="m03ENT_002"),
     "Treasurebox_ENT004_1": RitualLocationData(id=0xb1293, name="Treasurebox_ENT004_1", type=LocationType.CHEST, region="m03ENT_004"),
     "Treasurebox_GDN007_1": RitualLocationData(id=0xb1294, name="Treasurebox_GDN007_1", type=LocationType.CHEST, region="m04GDN_007"),
     "Treasurebox_GDN012_1": RitualLocationData(id=0xb1295, name="Treasurebox_GDN012_1", type=LocationType.CHEST, region="m04GDN_012"),
@@ -743,7 +756,76 @@ for i, region in enumerate(regions.ENEMY_FLATTENED_REGIONS, start=last_index + 1
         region=region
     )
 
-WALL_AND_CHEST_LOCATIONS = BLUE_AND_GREEN_CHESTS | RED_CHESTS | PURE_MIRIAM_CHESTS | BREAKABLE_WALLS
+_LEGACY_CHEST_LOCATIONS = BLUE_AND_GREEN_CHESTS | RED_CHESTS | PURE_MIRIAM_CHESTS
+_LEGACY_ENEMY_LOCATIONS = ENEMY_LOCATIONS
+
+CHEST_CANDIDATES = {
+    name: RitualLocationData(
+        id=location_id,
+        name=name,
+        type=LocationType.CHEST,
+        region=region,
+        internal_name=internal_name,
+    )
+    for location_id, name, internal_name, region in CHEST_LOCATIONS
+}
+
+BREAKABLE_WALLS = {
+    name: RitualLocationData(
+        id=location_id,
+        name=name,
+        type=LocationType.WALL,
+        region=region,
+        internal_name=internal_name,
+    )
+    for location_id, name, internal_name, region in WALL_LOCATIONS
+}
+
+ENEMY_LOCATIONS = {
+    ENEMY_LOCATION_NAMES[internal_name]: RitualLocationData(
+        id=data.id,
+        name=ENEMY_LOCATION_NAMES[internal_name],
+        type=LocationType.ENEMY,
+        region=data.region,
+        internal_name=internal_name,
+    )
+    for internal_name, data in _LEGACY_ENEMY_LOCATIONS.items()
+    if internal_name in ENEMY_LOCATION_NAMES
+}
+ENEMY_LOCATIONS.update({
+    name: RitualLocationData(
+        id=location_id,
+        name=name,
+        type=LocationType.ENEMY,
+        region=region,
+        internal_name=internal_name,
+    )
+    for location_id, name, internal_name, region in SPECIAL_ENEMY_LOCATIONS
+})
+
+INTERNAL_LOCATION_NAMES = {
+    data.native_name: name
+    for name, data in (CHEST_CANDIDATES | BREAKABLE_WALLS | ENEMY_LOCATIONS).items()
+}
+
+# Preserve the previous total item/location balance while adding one copy of
+# every newly admitted equipment item. Candidate slots are always four per
+# physical chest, but each seed activates a different subset.
+LEGACY_ACTIVE_CHEST_COUNT = len(_LEGACY_CHEST_LOCATIONS)
+ACTIVE_CHEST_COUNT = LEGACY_ACTIVE_CHEST_COUNT + sum(
+    native_id not in PAID_DLC_NATIVE_ITEM_IDS
+    for _item_id, _name, native_id, _category, _buy_price in EQUIPMENT_ITEMS
+)
+
+
+def active_chest_count(world: RitualWorld) -> int:
+    enabled_equipment = enabled_dlc_native_item_ids(world.options, include_shards=False)
+    return ACTIVE_CHEST_COUNT + sum(
+        native_id in enabled_equipment
+        for _item_id, _name, native_id, _category, _buy_price in EQUIPMENT_ITEMS
+    )
+
+WALL_AND_CHEST_LOCATIONS = CHEST_CANDIDATES | BREAKABLE_WALLS
 ALL_RITUAL_LOCATIONS = WALL_AND_CHEST_LOCATIONS | ENEMY_LOCATIONS
 
 
@@ -759,34 +841,64 @@ def get_location_names_with_ids(location_names: list[str]) -> dict[str, int | No
 
 def create_all_locations(world: RitualWorld) -> None:
     create_chest_and_wall_locations(world)
-    create_enemy_locations(world)
+    if world.options.shuffle_shards:
+        create_enemy_locations(world)
     create_events_locations(world)
 
 
 def create_chest_and_wall_locations(world: RitualWorld) -> None:
-    for location, data in WALL_AND_CHEST_LOCATIONS.items():
-        tmp_region = world.get_region(data.region)
+    chest_groups = defaultdict(list)
+    for location, data in CHEST_CANDIDATES.items():
+        chest_groups[data.native_name.rsplit(".", 1)[0]].append(location)
+
+    ordered_groups = {
+        native_name: sorted(group, key=lambda name: CHEST_CANDIDATES[name].native_name)
+        for native_name, group in sorted(chest_groups.items())
+    }
+    selected_counts = {native_name: 1 for native_name in ordered_groups}
+    remaining_slots = active_chest_count(world) - len(ordered_groups)
+    while remaining_slots:
+        expandable_groups = sorted(
+            native_name
+            for native_name, group in ordered_groups.items()
+            if selected_counts[native_name] < len(group)
+        )
+        if not expandable_groups:
+            raise ValueError("Active chest count exceeds the available candidate slots")
+        selected_counts[world.random.choice(expandable_groups)] += 1
+        remaining_slots -= 1
+
+    selected_chests = {
+        location
+        for native_name, group in ordered_groups.items()
+        for location in group[:selected_counts[native_name]]
+    }
+    world.active_chest_locations = selected_chests
+
+    for location in sorted(selected_chests) + sorted(BREAKABLE_WALLS):
+        data = ALL_RITUAL_LOCATIONS[location]
+        tmp_region = world.get_region(logic.location_check_region(data.native_name, enemy=False))
         tmp_locations = get_location_names_with_ids([location])
         tmp_region.add_locations(tmp_locations)
         
 
 def create_events_locations(world: RitualWorld) -> None:
-    bael_arena = world.get_region("m77LBP_000")
-    bael_arena.add_event("Bael Defeated", "Victory", location_type=RitualLocation, item_type=items.RitualItem)
+    for event in world.logic_model.events:
+        world.get_region(event.source).add_event(
+            f"Logic Event: {event.name}",
+            event.name,
+            event.rule,
+            location_type=RitualLocation,
+            item_type=items.RitualItem,
+        )
 
 def create_enemy_locations(world: RitualWorld) -> None:
-    enemy_filtered_regions = set(regions.get_enemy_regions_flat(
-        world.options.difficulty.enemy_keys
-    ))
-
-    added_locations = []
-
-    for region in enemy_filtered_regions:
-        location_name = f"{region.split("_")[0]}_Shard"
-        if location_name in added_locations:
-            # print("_".join(region.split("_")[:-1]) + "_Shard")
+    for location_name, data in sorted(ENEMY_LOCATIONS.items()):
+        if data.native_name == "N2013_Shard" and not world.options.iga_back_pack:
             continue
-        tmp_region = world.get_region(region)
+        check_region = logic.location_check_region(data.native_name, enemy=True)
+        if check_region not in world.logic_model.generated_checks:
+            continue
+        tmp_region = world.get_region(check_region)
         tmp_locations = get_location_names_with_ids([location_name])
         tmp_region.add_locations(tmp_locations)
-        added_locations.append(location_name)

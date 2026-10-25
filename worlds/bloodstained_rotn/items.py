@@ -6,6 +6,12 @@ from typing import TYPE_CHECKING
 
 from BaseClasses import Item, ItemClassification
 
+from .content_expansion import EQUIPMENT_ITEMS, FREE_UPDATE_SHARDS, PAID_DLC_SHARDS, PROGRESSIVE_ITEMS
+from .content_policy import (
+    PAID_DLC_NATIVE_ITEM_IDS,
+    enabled_dlc_native_item_ids,
+)
+
 if TYPE_CHECKING:
     from .world import RitualWorld
 
@@ -52,7 +58,8 @@ CHEST_AND_WALL_ITEMS = {
     "High Potion": RitualItemData(id=0xb100e, name="High Potion", count=2, category=RitualItemCategory.POTION, classification=ItemClassification.useful),
     "Ether": RitualItemData(id=0xb100f, name="Ether", count=2, category=RitualItemCategory.POTION, classification=ItemClassification.useful),
     "Mithridate": RitualItemData(id=0xb1010, name="Mithridate", count=17, category=RitualItemCategory.POTION, classification=ItemClassification.useful),
-    "Waystone": RitualItemData(id=0xb1011, name="Waystone", count=16 - 11, category=RitualItemCategory.POTION, classification=ItemClassification.useful),
+    # Waystones remain registered for datapackage/backward compatibility, but the client supplies them infinitely.
+    "Waystone": RitualItemData(id=0xb1011, name="Waystone", count=0, category=RitualItemCategory.POTION, classification=ItemClassification.useful),
     "Bronze": RitualItemData(id=0xb1012, name="Bronze", count=6, category=RitualItemCategory.INGREDIENT, classification=ItemClassification.filler),
     "Iron": RitualItemData(id=0xb1013, name="Iron", count=6, category=RitualItemCategory.INGREDIENT, classification=ItemClassification.filler),
     "Obsidian": RitualItemData(id=0xb1014, name="Obsidian", count=4, category=RitualItemCategory.INGREDIENT, classification=ItemClassification.filler),
@@ -185,7 +192,7 @@ CHEST_AND_WALL_ITEMS = {
     "Carpenter's Key": RitualItemData(id=0xb1099, name="Carpenter's Key", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.progression),
     "Warhorse's Key": RitualItemData(id=0xb109a, name="Warhorse's Key", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.progression),
     "Millionaire's Key": RitualItemData(id=0xb109b, name="Millionaire's Key", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.progression),
-    "Celeste's Key": RitualItemData(id=0xb109c, name="Celeste's Key", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.useful),
+    "Celeste's Key": RitualItemData(id=0xb109c, name="Celeste's Key", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.progression),
     "Hair Apparent I": RitualItemData(id=0xb109d, name="Hair Apparent I", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.useful),
     "Hair Apparent II": RitualItemData(id=0xb109e, name="Hair Apparent II", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.useful),
     "Hair Apparent VI": RitualItemData(id=0xb109f, name="Hair Apparent VI", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.useful),
@@ -221,6 +228,7 @@ CHEST_AND_WALL_ITEMS = {
     "Drink/R": RitualItemData(id=0xb10bd, name="Drink/R", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.useful),
     "Ultimate Dish/R": RitualItemData(id=0xb10be, name="Ultimate Dish/R", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.useful),
     "Supreme Dish/R": RitualItemData(id=0xb10bf, name="Supreme Dish/R", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.useful),
+    "Discount Card": RitualItemData(id=0xb1210, name="Discount Card", count=1, category=RitualItemCategory.KEY, classification=ItemClassification.useful),
     "SP Rounds": RitualItemData(id=0xb10c0, name="SP Rounds", count=2, category=RitualItemCategory.BULLET, classification=ItemClassification.useful),
     "HP Rounds": RitualItemData(id=0xb10c1, name="HP Rounds", count=1, category=RitualItemCategory.BULLET, classification=ItemClassification.useful),
     "Melting Bone": RitualItemData(id=0xb10c2, name="Melting Bone", count=1, category=RitualItemCategory.INGREDIENT, classification=ItemClassification.filler),
@@ -371,11 +379,118 @@ MONEY_ITEMS = {
     "2000G": RitualItemData(id=0xb10d6, name="2000G", count=9, category=RitualItemCategory.MONEY, classification=ItemClassification.useful),
 }
 
-ALL_RITUAL_ITEMS = CHEST_AND_WALL_ITEMS | SHARD_ITEMS | STAT_ITEMS | MONEY_ITEMS
+EXPANDED_EQUIPMENT_ITEMS = {
+    name: RitualItemData(
+        id=item_id,
+        name=name,
+        count=1,
+        category=RitualItemCategory[category],
+        classification=(
+            ItemClassification.progression
+            if native_id == "MonarchCrown"
+            else ItemClassification.useful
+        ),
+    )
+    for item_id, name, native_id, category, _buy_price in EQUIPMENT_ITEMS
+}
+
+PROGRESSIVE_ITEM_LEVELS = {
+    name: levels
+    for _item_id, name, levels in PROGRESSIVE_ITEMS
+}
+
+LEVELLED_ITEM_NAMES = frozenset(
+    level_name
+    for levels in PROGRESSIVE_ITEM_LEVELS.values()
+    for level_name in levels
+)
+
+PROGRESSIVE_RITUAL_ITEMS = {
+    name: RitualItemData(
+        id=item_id,
+        name=name,
+        count=len(levels),
+        category=EXPANDED_EQUIPMENT_ITEMS[levels[0]].category,
+        classification=ItemClassification.useful,
+    )
+    for item_id, name, levels in PROGRESSIVE_ITEMS
+}
+
+FREE_UPDATE_SHARD_ITEMS = {
+    name: RitualItemData(
+        id=item_id,
+        name=name,
+        count=1,
+        category=RitualItemCategory[category],
+        classification=ItemClassification.useful,
+    )
+    for item_id, name, _native_id, category in FREE_UPDATE_SHARDS
+}
+
+PAID_DLC_SHARD_ITEMS = {
+    name: RitualItemData(
+        id=item_id,
+        name=name,
+        count=1,
+        category=RitualItemCategory[category],
+        classification=ItemClassification.useful,
+    )
+    for item_id, name, _native_id, category in PAID_DLC_SHARDS
+}
+
+EXPANDED_NATIVE_ITEM_ID_BY_NAME = {
+    name: native_id
+    for _item_id, name, native_id, _category, _buy_price in EQUIPMENT_ITEMS
+} | {
+    name: native_id
+    for _item_id, name, native_id, _category in PAID_DLC_SHARDS
+}
+
+ALL_SHARD_ITEMS = SHARD_ITEMS | FREE_UPDATE_SHARD_ITEMS | PAID_DLC_SHARD_ITEMS
+
+STANDARD_RITUAL_ITEMS = (
+    CHEST_AND_WALL_ITEMS | ALL_SHARD_ITEMS | STAT_ITEMS | MONEY_ITEMS | EXPANDED_EQUIPMENT_ITEMS
+)
+
+ALL_RITUAL_ITEMS = STANDARD_RITUAL_ITEMS | PROGRESSIVE_RITUAL_ITEMS
 
 ITEM_NAME_TO_ID = {name: data.id for name, data in ALL_RITUAL_ITEMS.items()}
 
 FILLER_ITEMS = {name: data.id for name, data in ALL_RITUAL_ITEMS.items() if data.classification == ItemClassification.filler}
+
+DEFAULT_EXCLUDED_ITEM_NAMES = {
+    name
+    for _item_id, name, native_id, _category, _buy_price in EQUIPMENT_ITEMS
+    if native_id in PAID_DLC_NATIVE_ITEM_IDS
+} | {
+    name
+    for _item_id, name, native_id, _category in PAID_DLC_SHARDS
+    if native_id in PAID_DLC_NATIVE_ITEM_IDS
+}
+
+DEFAULT_EXCLUDED_ITEM_NAMES |= {
+    progressive_name
+    for progressive_name, levels in PROGRESSIVE_ITEM_LEVELS.items()
+    if any(level_name in DEFAULT_EXCLUDED_ITEM_NAMES for level_name in levels)
+}
+
+
+def enabled_paid_dlc_item_names(world: RitualWorld) -> frozenset[str]:
+    enabled_native_ids = enabled_dlc_native_item_ids(
+        world.options,
+        include_shards=bool(world.options.shuffle_shards),
+    )
+    enabled_names = {
+        name
+        for name, native_id in EXPANDED_NATIVE_ITEM_ID_BY_NAME.items()
+        if native_id in enabled_native_ids
+    }
+    enabled_names.update(
+        progressive_name
+        for progressive_name, levels in PROGRESSIVE_ITEM_LEVELS.items()
+        if all(level_name in enabled_names for level_name in levels)
+    )
+    return frozenset(enabled_names)
 
 
 class RitualItem(Item):
@@ -386,7 +501,15 @@ def get_random_filler_item_name(world: RitualWorld) -> str:
     return list(FILLER_ITEMS)[random_number]
 
 def get_random_starting_weapon(world: RitualWorld):
-    potential_weapons = [item for item in ALL_RITUAL_ITEMS.values() if item.category == RitualItemCategory.WEAPON]
+    enabled_dlc_items = enabled_paid_dlc_item_names(world)
+    potential_weapons = [
+        item
+        for item in ALL_RITUAL_ITEMS.values()
+        if item.category == RitualItemCategory.WEAPON
+        and item.name not in LEVELLED_ITEM_NAMES
+        and (item.name not in DEFAULT_EXCLUDED_ITEM_NAMES or item.name in enabled_dlc_items)
+        for _ in range(item.count)
+    ]
     random_number = world.random.randint(0, len(potential_weapons)-1)
 
     # remove weapon from dict
@@ -408,8 +531,15 @@ def place_item_in_ritual_world(world: RitualWorld):
 
 def create_all_items(world: RitualWorld) -> None:
     itempool: list[Item] = []
+    enabled_dlc_items = enabled_paid_dlc_item_names(world)
     # Iterate over all items
     for key, item in ALL_RITUAL_ITEMS.items():
+        if key in LEVELLED_ITEM_NAMES:
+            continue
+        if key in DEFAULT_EXCLUDED_ITEM_NAMES and key not in enabled_dlc_items:
+            continue
+        if not world.options.shuffle_shards and key in ALL_SHARD_ITEMS:
+            continue
 
         # Add a number dependent on count
         for _ in range(item.count):

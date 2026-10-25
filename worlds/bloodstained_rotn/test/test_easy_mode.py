@@ -6,17 +6,17 @@ class TestBasicAccess(BloodstainedTestBase):
 
     def test_starting_region_accessible(self) -> None:
         """Test that the starting region has accessible locations"""
-        starting_region = self.world.get_region("m01SIP_000")
+        starting_region = self.world.get_region("SIP_000_START")
         self.assertIsNotNone(starting_region, "Starting region should exist")
 
-        accessible_locations = self.multiworld.get_reachable_locations(self.multiworld.state, self.player)
-        starting_locations = [loc for loc in accessible_locations if loc.parent_region == starting_region]
-        self.assertGreater(len(starting_locations), 0,
-                          "Should be able to access at least one location in starting region")
+        location_name = self.world.active_chest_locations_for("Treasurebox_SIP000_Tutorial")[0]
+        self.assertTrue(self.multiworld.state.can_reach(location_name, "Location", self.player),
+                        "The starting logic node should reach a tutorial chest")
 
     def test_can_reach_tutorial_chest(self) -> None:
         """Test that the tutorial chest is reachable from the start"""
-        location = self.multiworld.get_location("Treasurebox_SIP000_Tutorial.0", self.player)
+        location_name = self.world.active_chest_locations_for("Treasurebox_SIP000_Tutorial")[0]
+        location = self.multiworld.get_location(location_name, self.player)
         self.assertTrue(location.can_reach(self.multiworld.state),
                        "Tutorial chest should be reachable from start")
 

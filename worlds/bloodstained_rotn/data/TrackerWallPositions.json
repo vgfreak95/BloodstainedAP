@@ -1,0 +1,362 @@
+{
+  "Wall_SIP004_1": {
+    "location": "Wall_SIP004_1",
+    "room": "m01SIP_004",
+    "actor_class": "SIP004_DestructibleWall_BP_C",
+    "export_index": 46,
+    "x": 120.0,
+    "y": 240.0,
+    "z": 240.0
+  },
+  "Wall_SIP009_1": {
+    "location": "Wall_SIP009_1",
+    "room": "m01SIP_009",
+    "actor_class": "SIP_009_ItemWall_BP_C",
+    "export_index": 110,
+    "x": 60.0,
+    "y": 300.0,
+    "z": 1200.0
+  },
+  "Wall_SIP014_1": {
+    "location": "Wall_SIP014_1",
+    "room": "m01SIP_014",
+    "actor_class": "SIP_014_ItemWall_BP_C",
+    "export_index": 144,
+    "x": 2460.0,
+    "y": 240.0,
+    "z": 960.0
+  },
+  "Wall_SIP016_1": {
+    "location": "Wall_SIP016_1",
+    "room": "m01SIP_016",
+    "actor_class": "SIP_016_ItemWall_BP_C",
+    "export_index": 126,
+    "x": 1200.0,
+    "y": 300.0,
+    "z": 1200.0
+  },
+  "Wall_ENT002_1": {
+    "location": "Wall_ENT002_1",
+    "room": "m03ENT_002",
+    "actor_class": "ENT002_DestructibleWall_BP_C",
+    "export_index": 40,
+    "x": 2460.0,
+    "y": 240.0,
+    "z": 2220.0
+  },
+  "Wall_ENT012_1": {
+    "location": "Wall_ENT012_1",
+    "room": "m03ENT_012",
+    "actor_class": "ENT012_ItemWall_BP_C",
+    "export_index": 12,
+    "x": 0.0,
+    "y": 240.0,
+    "z": 60.0
+  },
+  "Wall_GDN006_1": {
+    "location": "Wall_GDN006_1",
+    "room": "m04GDN_006",
+    "actor_class": "GDN006_ItemWall_BP_C",
+    "export_index": 38,
+    "x": 60.0,
+    "y": 300.0,
+    "z": 1260.0
+  },
+  "Wall_SAN000_1": {
+    "location": "Wall_SAN000_1",
+    "room": "m05SAN_000",
+    "actor_class": "SAN000_ItemWall_BP_C",
+    "export_index": 349,
+    "x": 2400.0,
+    "y": 270.0,
+    "z": 2460.0
+  },
+  "Wall_SAN005_1": {
+    "location": "Wall_SAN005_1",
+    "room": "m05SAN_005",
+    "actor_class": "SAN005_ItemWall_BP_C",
+    "export_index": 45,
+    "x": 2400.0,
+    "y": 240.0,
+    "z": 540.0
+  },
+  "Wall_SAN019_1": {
+    "location": "Wall_SAN019_1",
+    "room": "m05SAN_019",
+    "actor_class": "SAN019_DestructibleWall_BP_C",
+    "export_index": 293,
+    "x": 2400.0,
+    "y": 240.0,
+    "z": 585.0
+  },
+  "Wall_KNG000_1": {
+    "location": "Wall_KNG000_1",
+    "room": "m06KNG_000",
+    "actor_class": "KNG_000_ItemWall_BP_C",
+    "export_index": 28,
+    "x": 2460.0,
+    "y": 240.0,
+    "z": 780.0
+  },
+  "Wall_KNG007_1": {
+    "location": "Wall_KNG007_1",
+    "room": "m06KNG_007",
+    "actor_class": "KNG_007_ItemWall_BP_C",
+    "export_index": 7,
+    "x": 1140.0,
+    "y": 240.0,
+    "z": 240.0
+  },
+  "Wall_LIB004_1": {
+    "location": "Wall_LIB004_1",
+    "room": "m07LIB_004",
+    "actor_class": "LIB004_ItemWall_BP_C",
+    "export_index": 9,
+    "x": 3660.0,
+    "y": 240.0,
+    "z": 60.0
+  },
+  "Wall_LIB019_1": {
+    "location": "Wall_LIB019_1",
+    "room": "m07LIB_019",
+    "actor_class": "LIB019_ItemWall_BP_C",
+    "export_index": 28,
+    "x": 60.0,
+    "y": 240.0,
+    "z": 660.0
+  },
+  "Wall_LIB025_1": {
+    "location": "Wall_LIB025_1",
+    "room": "m07LIB_025",
+    "actor_class": "LIB025_ItemWall_BP_C",
+    "export_index": 17,
+    "x": 60.0,
+    "y": 240.0,
+    "z": 60.0
+  },
+  "Wall_TWR006_1": {
+    "location": "Wall_TWR006_1",
+    "room": "m08TWR_006",
+    "actor_class": "TWR_ItemWall_006_BP_C",
+    "export_index": 176,
+    "x": 60.0,
+    "y": 240.0,
+    "z": 780.0
+  },
+  "Wall_TWR013_1": {
+    "location": "Wall_TWR013_1",
+    "room": "m08TWR_013",
+    "actor_class": "TWR_ItemWall_013_BP_C",
+    "export_index": 370,
+    "x": 2400.0,
+    "y": 270.0,
+    "z": 2220.0
+  },
+  "Wall_TWR016_1": {
+    "location": "Wall_TWR016_1",
+    "room": "m08TWR_016",
+    "actor_class": "TWR_ItemWall_016_BP_C",
+    "export_index": 278,
+    "x": 2400.0,
+    "y": 240.0,
+    "z": 780.0
+  },
+  "Wall_TRN005_1": {
+    "location": "Wall_TRN005_1",
+    "room": "m09TRN_005",
+    "actor_class": "TRN_005_ItemWall_BP_C",
+    "export_index": 427,
+    "x": 1140.0,
+    "y": 240.0,
+    "z": 2040.0
+  },
+  "Wall_BIG002_1": {
+    "location": "Wall_BIG002_1",
+    "room": "m10BIG_002",
+    "actor_class": "BIG_002_ItemWall_BP_C",
+    "export_index": 0,
+    "x": 4920.0,
+    "y": -60.0,
+    "z": 240.0
+  },
+  "Wall_BIG012_1": {
+    "location": "Wall_BIG012_1",
+    "room": "m10BIG_012",
+    "actor_class": "BIG_012_ItemWall_BP_C",
+    "export_index": 0,
+    "x": 7350.0,
+    "y": 240.0,
+    "z": 120.0
+  },
+  "Wall_BIG016_1": {
+    "location": "Wall_BIG016_1",
+    "room": "m10BIG_016",
+    "actor_class": "BIG_016_ItemWall_BP_C",
+    "export_index": 0,
+    "x": 2400.0,
+    "y": 240.0,
+    "z": 3840.0
+  },
+  "Wall_UGD000_1": {
+    "location": "Wall_UGD000_1",
+    "room": "m11UGD_000",
+    "actor_class": "UGD_000_ItemWall_BP_C",
+    "export_index": 405,
+    "x": 1200.0,
+    "y": 300.0,
+    "z": 3900.0
+  },
+  "Wall_UGD003_1": {
+    "location": "Wall_UGD003_1",
+    "room": "m11UGD_003",
+    "actor_class": "UGD_003_ItemWall_BP_C",
+    "export_index": 404,
+    "x": 2100.0,
+    "y": 240.0,
+    "z": 1620.0
+  },
+  "Wall_UGD006_1": {
+    "location": "Wall_UGD006_1",
+    "room": "m11UGD_006",
+    "actor_class": "UGD_006_ItemWall_BP_C",
+    "export_index": 336,
+    "x": 1200.0,
+    "y": 240.0,
+    "z": 60.0
+  },
+  "Wall_UGD012_1": {
+    "location": "Wall_UGD012_1",
+    "room": "m11UGD_012",
+    "actor_class": "UGD_012_ItemWall_BP_C",
+    "export_index": 123,
+    "x": 3720.0,
+    "y": 300.0,
+    "z": 240.0
+  },
+  "Wall_UGD020_1": {
+    "location": "Wall_UGD020_1",
+    "room": "m11UGD_020",
+    "actor_class": "UGD_020_ItemWall_BP_C",
+    "export_index": 209,
+    "x": 2460.0,
+    "y": 300.0,
+    "z": 1620.0
+  },
+  "Wall_UGD031_1": {
+    "location": "Wall_UGD031_1",
+    "room": "m11UGD_031",
+    "actor_class": "UGD_031_ItemWall_BP_C",
+    "export_index": 1899,
+    "x": 11340.0,
+    "y": 240.0,
+    "z": 900.0
+  },
+  "Wall_UGD037_1": {
+    "location": "Wall_UGD037_1",
+    "room": "m11UGD_037",
+    "actor_class": "UGD_037_ItemWall_BP_C",
+    "export_index": 1001,
+    "x": 0.0,
+    "y": 240.0,
+    "z": 420.0
+  },
+  "Wall_UGD046_1": {
+    "location": "Wall_UGD046_1",
+    "room": "m11UGD_046",
+    "actor_class": "UGD_046_ItemWall_BP_C",
+    "export_index": 122,
+    "x": 2460.0,
+    "y": 240.0,
+    "z": 2400.0
+  },
+  "Wall_UGD056_1": {
+    "location": "Wall_UGD056_1",
+    "room": "m11UGD_056",
+    "actor_class": "UGD_056_ItemWall_BP_C",
+    "export_index": 138,
+    "x": 0.0,
+    "y": 300.0,
+    "z": 1800.0
+  },
+  "Wall_SND001_1": {
+    "location": "Wall_SND001_1",
+    "room": "m12SND_001",
+    "actor_class": "SND_ItemWall_BP_C",
+    "export_index": 106,
+    "x": 3600.0,
+    "y": 240.0,
+    "z": 240.0
+  },
+  "Wall_SND019_1": {
+    "location": "Wall_SND019_1",
+    "room": "m12SND_019",
+    "actor_class": "SND_ItemWall_19_BP_C",
+    "export_index": 77,
+    "x": 120.0,
+    "y": 300.0,
+    "z": 120.0
+  },
+  "Wall_TAR007_1": {
+    "location": "Wall_TAR007_1",
+    "room": "m14TAR_007",
+    "actor_class": "TAR007_ItemWall_BP_C",
+    "export_index": 330,
+    "x": 3720.0,
+    "y": 240.0,
+    "z": 540.0
+  },
+  "Wall_JPN011_1": {
+    "location": "Wall_JPN011_1",
+    "room": "m15JPN_011",
+    "actor_class": "JPN011_ItemWall_BP_C",
+    "export_index": 31,
+    "x": 60.0,
+    "y": 240.0,
+    "z": 300.0
+  },
+  "Wall_JPN013_1": {
+    "location": "Wall_JPN013_1",
+    "room": "m15JPN_013",
+    "actor_class": "JPN013_TenguIwa_BP_C",
+    "export_index": 17,
+    "x": 1260.0,
+    "y": 0.0,
+    "z": 40.0
+  },
+  "Wall_RVA011_1": {
+    "location": "Wall_RVA011_1",
+    "room": "m17RVA_011",
+    "actor_class": "BreakableWall_RVA011_BPCH_C",
+    "export_index": 1,
+    "x": 120.0,
+    "y": 240.0,
+    "z": 420.0
+  },
+  "Wall_ICE003_1": {
+    "location": "Wall_ICE003_1",
+    "room": "m18ICE_003",
+    "actor_class": "ICE_003_ItemWall_BP_C",
+    "export_index": 9,
+    "x": 0.0,
+    "y": 240.0,
+    "z": 360.0
+  },
+  "Wall_ICE010_1": {
+    "location": "Wall_ICE010_1",
+    "room": "m18ICE_010",
+    "actor_class": "ICE_010_ItemWall_BP_C",
+    "export_index": 10,
+    "x": 1200.0,
+    "y": 240.0,
+    "z": 60.0
+  },
+  "Wall_ICE017_1": {
+    "location": "Wall_ICE017_1",
+    "room": "m18ICE_017",
+    "actor_class": "ICE_017_ItemWall_BP_C",
+    "export_index": 9,
+    "x": 1200.0,
+    "y": 240.0,
+    "z": 1440.0
+  }
+}

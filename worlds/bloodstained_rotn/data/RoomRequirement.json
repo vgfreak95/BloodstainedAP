@@ -405,8 +405,8 @@
   },
   "m01SIP_024": {
     "SIP_024_0_0_RIGHT_BOTTOM": {
-      "Treasurebox_SIP024_1": [],
-      "Treasurebox_SIP024_2": []
+      "Treasurebox_SIP024_1": ["Height"],
+      "Treasurebox_SIP024_2": ["Height"]
     }
   },
   "m01SIP_025": {
@@ -1562,7 +1562,7 @@
   },
   "m88BKR_001": {
     "BKR_001_0_0_RIGHT": {
-      "N3107": ["Keyofbacker2"]
+      "N3107": []
     }
   },
   "m05SAN_000": {
@@ -1868,12 +1868,12 @@
   "m05SAN_012": {
     "SAN_012_0_0_LEFT_BOTTOM": {
       "SAN_012_1_0_RIGHT_BOTTOM": [],
-      "SAN_012_1_1_RIGHT": ["Height"],
+      "SAN_012_1_1_RIGHT": ["Height", "Demoniccapture"],
       "N1003": []
     },
     "SAN_012_1_0_RIGHT_BOTTOM": {
       "SAN_012_0_0_LEFT_BOTTOM": [],
-      "SAN_012_1_1_RIGHT": ["Height"],
+      "SAN_012_1_1_RIGHT": ["Height", "Demoniccapture"],
       "N1003": []
     },
     "SAN_012_1_1_RIGHT": {
@@ -2584,8 +2584,8 @@
   },
   "m88BKR_002": {
     "BKR_002_0_0_LEFT": {
-      "N3058": ["Keyofbacker3"],
-      "N3108": ["Keyofbacker3"]
+      "N3058": [],
+      "N3108": []
     }
   },
   "m07LIB_000": {
@@ -3288,7 +3288,7 @@
   },
   "m88BKR_003": {
     "BKR_003_0_0_RIGHT": {
-      "FamiliaIgniculus": ["Keyofbacker4"]
+      "FamiliaIgniculus": []
     }
   },
   "m08TWR_000": {
@@ -4022,7 +4022,12 @@
   },
   "m10BIG_015": {
     "BIG_015_0_0_LEFT_TOP": {
-      "N3021": ["Flight", "Reflectionray"]
+      "N3021": [
+        ["Flight", "BreastplateofAguilar"],
+        ["Flight", "Accelerator"],
+        ["Reflectionray", "BreastplateofAguilar"],
+        ["Reflectionray", "Accelerator"]
+      ]
     }
   },
   "m10BIG_016": {
@@ -6144,10 +6149,10 @@
   },
   "m88BKR_004": {
     "BKR_004_0_0_RIGHT": {
-      "N3106_1ST_Treasure": ["Keyofbacker1"],
-      "N3106_2ND_Treasure": ["Keyofbacker1"],
-      "N3057": ["Keyofbacker1"],
-      "N3106": ["Keyofbacker1"]
+      "N3106_1ST_Treasure": [],
+      "N3106_2ND_Treasure": [],
+      "N3057": [],
+      "N3106": []
     }
   },
   "m17RVA_000": {
@@ -6446,11 +6451,19 @@
   "m18ICE_004": {
     "ICE_004_0_0_LEFT": {
       "ICE_004_0_0_RIGHT": [],
-      "N2012": []
+      "N2012": [
+        ["Silverbromide", "Dimensionshift", "WaterM"],
+        ["Silverbromide", "BreastplateofAguilar", "Invert"],
+        ["Silverbromide", "BreastplateofAguilar", "Deepsinker", "HighJump"]
+      ]
     },
     "ICE_004_0_0_RIGHT": {
       "ICE_004_0_0_LEFT": [],
-      "N2012": []
+      "N2012": [
+        ["Silverbromide", "Dimensionshift", "WaterM"],
+        ["Silverbromide", "BreastplateofAguilar", "Invert"],
+        ["Silverbromide", "BreastplateofAguilar", "Deepsinker", "HighJump"]
+      ]
     }
   },
   "m18ICE_005": {

@@ -1,6 +1,8 @@
 from BaseClasses import Tutorial
 from worlds.AutoWorld import WebWorld
 
+from .options import ritual_option_groups
+
 
 # For our game to display correctly on the website, we need to define a WebWorld subclass.
 class RitualWebWorld(WebWorld):
@@ -29,4 +31,5 @@ class RitualWebWorld(WebWorld):
 
     # We add these tutorials to our WebWorld by overriding the "tutorials" field.
     tutorials = [setup_en]
+    option_groups = ritual_option_groups
 

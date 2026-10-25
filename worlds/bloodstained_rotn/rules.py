@@ -1,13 +1,12 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
-from collections import Counter
 
 from BaseClasses import CollectionState
 from worlds.generic.Rules import add_rule, set_rule
-from rule_builder.options import OptionFilter
-from rule_builder.rules import Has, HasAny, HasAnyCount
+from rule_builder.rules import And, Has, HasAny, Or, Rule, True_
 
+from .items import SHARD_ITEMS
 from .locations import ALL_RITUAL_LOCATIONS
 
 if TYPE_CHECKING:
@@ -46,7 +45,7 @@ HAS_HEIGHT = HasAny("Double Jump", "High Jump", "Invert", "Dimension Shift", "Re
 HAS_FLIGHT = HasAny("High Jump", "Invert", "Dimension Shift")
 HAS_WATER_MOVEMENT = HasAny("Invert", "Deep Sinker", "Aqua Stream")
 
-# Auto-generated entrance rules dict
+# Generated from data/RoomRequirement.json by generators/rules_generator.py. Do not edit by hand.
 
 ROOM_ENTRANCE_RULES = {
     "m01SIP_001 to m01SIP_023": HAS_HEIGHT,
@@ -81,7 +80,7 @@ ROOM_ENTRANCE_RULES = {
     "m05SAN_003 to m05SAN_002": HAS_DIMENSION_SHIFT,
     "m05SAN_003 to m05SAN_004": HAS_DIMENSION_SHIFT,
     "m05SAN_009 to m05SAN_019": HAS_DIMENSION_SHIFT,
-    "m05SAN_012 to m05SAN_014": HAS_HEIGHT,
+    "m05SAN_012 to m05SAN_014": (HAS_HEIGHT | HAS_CRAFTWORK),
     "m05SAN_016 to m05SAN_018": HAS_HEIGHT,
     "m05SAN_017 to m05SAN_019": HAS_DIMENSION_SHIFT,
     "m05SAN_019 to m05SAN_009": (HAS_DIMENSION_SHIFT | HAS_REFLECTION_RAY),
@@ -259,6 +258,8 @@ LOCATION_RULES = {
     "Treasurebox_PureMiriam_Hair": HAS_FLIGHT,
     "Treasurebox_SIP014_1": (HAS_FLIGHT | HAS_REFLECTION_RAY | HAS_DOUBLE_JUMP | HAS_ACCELERATOR),
     "Wall_SIP014_1": (HAS_FLIGHT | HAS_REFLECTION_RAY | HAS_DOUBLE_JUMP | HAS_ACCELERATOR),
+    "Treasurebox_SIP024_1": HAS_HEIGHT,
+    "Treasurebox_SIP024_2": HAS_HEIGHT,
     "Treasurebox_VIL006_4": (HAS_FLIGHT | HAS_REFLECTION_RAY | HAS_DOUBLE_JUMP | HAS_ACCELERATOR),
     "Treasurebox_ENT002_3": (HAS_FLIGHT | HAS_REFLECTION_RAY),
     "Wall_ENT002_1": (HAS_FLIGHT | HAS_REFLECTION_RAY),
@@ -469,7 +470,7 @@ ENEMY_ENTRANCE_RULES = {
     "m10BIG_012 to N3081_Region": HAS_HEIGHT,
     "m10BIG_012 to N2003_Region": HAS_HEIGHT,
     "m10BIG_012 to N2008_Region": HAS_HEIGHT,
-    "m10BIG_015 to N3021_Region": (HAS_FLIGHT | HAS_REFLECTION_RAY),
+    "m10BIG_015 to N3021_Region": ((HAS_FLIGHT | HAS_REFLECTION_RAY) & (HAS_AEGIS_PLATE | HAS_ACCELERATOR)),
     "m10BIG_016 to N3045_Region": HAS_FLIGHT,
     "m11UGD_003 to N3072_Region": (HAS_FLIGHT | HAS_REFLECTION_RAY),
     "m11UGD_005 to N3029_Region": (HAS_WATER_MOVEMENT | (HAS_DOUBLE_JUMP & HAS_DIMENSION_SHIFT)),
@@ -532,6 +533,27 @@ ENEMY_ENTRANCE_RULES = {
 
 ALL_ENTRANCE_RULES = ROOM_ENTRANCE_RULES | ENEMY_ENTRANCE_RULES
 
+
+def _without_shuffled_shards(rule: Rule) -> Rule:
+    """Treat vanilla Shards as game-side progression while preserving other requirements."""
+    if isinstance(rule, Has) and rule.item_name in SHARD_ITEMS:
+        return True_()
+    if isinstance(rule, HasAny) and any(name in SHARD_ITEMS for name in rule.item_names):
+        return True_()
+    if isinstance(rule, And):
+        children = tuple(_without_shuffled_shards(child) for child in rule.children)
+        children = tuple(child for child in children if not isinstance(child, True_))
+        return And(*children) if children else True_()
+    if isinstance(rule, Or):
+        children = tuple(_without_shuffled_shards(child) for child in rule.children)
+        return True_() if any(isinstance(child, True_) for child in children) else Or(*children)
+    return rule
+
+
+def _rule_for_world(world: RitualWorld, rule: Rule) -> Rule:
+    return rule if world.options.shuffle_shards else _without_shuffled_shards(rule)
+
+
 def set_all_rules(world: RitualWorld) -> None:
     set_all_entrance_rules(world)
     set_all_location_rules(world)
@@ -539,6 +561,10 @@ def set_all_rules(world: RitualWorld) -> None:
 
 
 def set_all_entrance_rules(world: RitualWorld) -> None:
+    if hasattr(world, "logic_entrance_rules"):
+        for entrance_name, rule in world.logic_entrance_rules.items():
+            world.set_rule(world.get_entrance(entrance_name), _rule_for_world(world, rule))
+        return
     global ALL_ENTRANCE_RULES
     difficulty = world.options.difficulty
 
@@ -551,36 +577,21 @@ def set_all_entrance_rules(world: RitualWorld) -> None:
     for entrance in world.get_entrances():
         rule = ALL_ENTRANCE_RULES.get(entrance.name)
         if rule is not None:
-            world.set_rule(entrance, rule)
+            world.set_rule(entrance, _rule_for_world(world, rule))
 
 def set_all_location_rules(world: RitualWorld) -> None:
-    all_dot_locations = [location[:-2] for location in ALL_RITUAL_LOCATIONS if "." in location]
-    dot_locations_counter = Counter(all_dot_locations)
-    checked_dot_locations = set()
-
-    # update location rules
+    if hasattr(world, "logic_model"):
+        return
     for location in world.get_locations():
-        location_without_dot = location.name[:-2]
-        if "." not in location.name:
+        data = ALL_RITUAL_LOCATIONS.get(location.name)
+        if data is None:
             continue
-
-        if location_without_dot in checked_dot_locations:
-            continue
-
-        if dot_locations_counter.get(location_without_dot):
-            checked_dot_locations.add(location_without_dot)
-            for i in range(dot_locations_counter[location_without_dot]):
-                LOCATION_RULES[f"{location_without_dot}.{i}"] = LOCATION_RULES.get(location_without_dot)
-
-
-    for location in world.get_locations():
-        rule = LOCATION_RULES.get(location.name)
+        internal_name = data.native_name
+        base_name = internal_name.rsplit(".", 1)[0] if "." in internal_name else internal_name
+        rule = LOCATION_RULES.get(internal_name, LOCATION_RULES.get(base_name))
         if rule is None:
             continue
-
-        # set rule on individual location
-        if location.name not in dot_locations_counter:
-            world.set_rule(location, rule)
+        world.set_rule(location, _rule_for_world(world, rule))
 
 def set_completion_condition(world: RitualWorld) -> None:
     world.set_completion_rule(Has("Victory"))

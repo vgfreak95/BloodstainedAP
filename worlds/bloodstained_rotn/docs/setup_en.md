@@ -4,7 +4,7 @@
 
 - Bloodstained: Ritual of the Night for Windows
 - [Archipelago 0.6.7 or newer](https://github.com/ArchipelagoMW/Archipelago/releases/latest)
-- The Bloodstained AP 1.1.0 release bundle
+- The Bloodstained AP latest bundle
 
 True Randomizer, .NET, and UE4SS are no longer required. The release includes one pinned, seed-independent
 `BloodstainedAP.pak` for all supported slots and difficulties.
@@ -31,7 +31,7 @@ The game installation folder is the folder containing `BloodstainedRotN`.
 4. Launch the game and start a **new story save**. Bloodstained AP saves from before 1.1.0 are intentionally rejected.
 5. Press `F5` after loading the save, enter the server, slot, and password, then select **Connect**.
 
-The title screen reports whether the exact 1.1.0 pak is installed and whether a legacy `Randomizer.pak` conflicts
+The title screen reports whether the exact `<pak_version>` pak is installed and whether a legacy `Randomizer.pak` conflicts
 with it.
 
 ## Difficulty
